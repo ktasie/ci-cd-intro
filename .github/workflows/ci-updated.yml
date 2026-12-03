@@ -19,19 +19,12 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
         
-      - name: Node version and npm on OS
-        run: node -v && npm -v
-
       - name: Install dependencies
-        run: |
-          sudo apt-get update
-          sudo npm i
+        run: npm ci
 
       - name: Run Node Tests
         run: |
           npm test
 
-      - name: Confirm Working directory
-        run: |
-          pwd
-          ls -la
+      - name: Check lint
+        run: npm standard
