@@ -19,10 +19,8 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
         
-      - name: Setup node
-        uses: actions/setup-node@v7
-        with:
-          node-version: 26
+      - name: Node version and npm on OS
+        run: node -v && npm -v
 
       - name: Install dependencies
         run: |
